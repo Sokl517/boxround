@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <title>BoxRound — боксёрская тренировка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header"><div class="brand-mark" aria-hidden="true">BR</div><div><p class="eyebrow">VOICE COACH</p><h1>Box<span>Round</span></h1></div></header>
+    <section id="setup-screen" class="screen" aria-labelledby="setup-title">
+      <div class="hero-copy"><p class="eyebrow accent">READY TO FIGHT?</p><h2 id="setup-title">Собери свою<br><strong>тренировку.</strong></h2><p class="muted">Настрой раунды и выходи на работу.</p></div>
+      <form id="settings-form" class="settings-card">
+        <div class="field-row"><label for="rounds">Количество раундов</label><div class="stepper"><button type="button" class="step-button" data-step-target="rounds" data-step="-1">−</button><input id="rounds" name="rounds" type="number" min="1" max="20" value="5" inputmode="numeric"><button type="button" class="step-button" data-step-target="rounds" data-step="1">+</button></div></div>
+        <div class="field-row"><label for="round-duration">Раунд, секунд</label><input id="round-duration" name="roundDuration" type="number" min="5" max="600" value="180" inputmode="numeric"></div>
+        <div class="field-row"><label for="rest-duration">Отдых, секунд</label><input id="rest-duration" name="restDuration" type="number" min="5" max="300" value="60" inputmode="numeric"></div>
+        <div class="field-row toggle-row"><label for="warning-enabled">Предупреждение за 10 секунд</label><label class="switch"><input id="warning-enabled" name="warningEnabled" type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="field-row toggle-row"><label for="voice-enabled">Голосовые команды</label><label class="switch"><input id="voice-enabled" name="voiceEnabled" type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="field-row mode-row"><span class="field-label">Режим тренировки</span><div class="mode-grid"><label class="mode-option"><input type="radio" name="mode" value="shadow" checked><span>Шэдоу<br>боксинг</span></label><label class="mode-option"><input type="radio" name="mode" value="bag"><span>Работа<br>на мешке</span></label><label class="mode-option"><input type="radio" name="mode" value="free"><span>Свободная<br>тренировка</span></label></div></div>
+        <button class="primary-button" type="submit">Начать тренировку <span>→</span></button>
+      </form><p class="footnote">Убедись, что вокруг достаточно места для движения.</p>
+      <a id="telegram-open-button" class="telegram-button hidden" href="#" target="_blank" rel="noopener">Открыть в Telegram <span>↗</span></a>
+    </section>
+    <section id="workout-screen" class="screen hidden" aria-live="polite">
+      <div class="workout-topline"><button id="stop-button" class="text-button" type="button">✕ Завершить</button><span id="workout-mode-label">ШЭДОУБОКСИНГ</span></div>
+      <div class="round-heading"><p class="eyebrow accent">РАУНД <span id="current-round">1</span> / <span id="total-rounds">5</span></p><span id="phase-label" class="phase-badge work">РАБОТА</span></div>
+      <div class="timer-card"><div id="timer" class="timer">03:00</div><div id="command-display" class="command-display">Готовься к работе</div><div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div><p id="time-caption" class="time-caption">Время раунда</p></div>
+      <div class="control-row"><button id="pause-button" class="secondary-button" type="button">Ⅱ&nbsp; Пауза</button><button id="resume-button" class="secondary-button hidden" type="button">▶&nbsp; Продолжить</button><button id="next-button" class="primary-button compact" type="button">Следующий раунд&nbsp; →</button></div><p id="pause-note" class="pause-note hidden">Таймер на паузе</p>
+    </section>
+    <section id="complete-screen" class="screen hidden" aria-labelledby="complete-title"><div class="completion-icon">✓</div><p class="eyebrow accent">ТРЕНИРОВКА ЗАВЕРШЕНА</p><h2 id="complete-title">Отличная<br><strong>работа!</strong></h2><div class="summary-card"><div><span>Раунды</span><strong id="summary-rounds">0 / 0</strong></div><div><span>Длительность</span><strong id="summary-duration">00:00</strong></div><div><span>Режим</span><strong id="summary-mode">—</strong></div></div><button id="new-workout-button" class="primary-button" type="button">Новая тренировка <span>→</span></button></section>
+  </main>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="telegram.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
