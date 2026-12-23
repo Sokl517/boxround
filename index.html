@@ -18,9 +18,15 @@
         <div class="field-row"><label for="rest-duration">Отдых, секунд</label><input id="rest-duration" name="restDuration" type="number" min="5" max="300" value="60" inputmode="numeric"></div>
         <div class="field-row toggle-row"><label for="warning-enabled">Предупреждение за 10 секунд</label><label class="switch"><input id="warning-enabled" name="warningEnabled" type="checkbox" checked><span class="slider"></span></label></div>
         <div class="field-row toggle-row"><label for="voice-enabled">Голосовые команды</label><label class="switch"><input id="voice-enabled" name="voiceEnabled" type="checkbox" checked><span class="slider"></span></label></div>
+        <div class="field-row"><label for="command-frequency">Частота команд</label><select id="command-frequency" name="commandFrequency"><option value="rare">Редко</option><option value="normal" selected>Нормально</option><option value="often">Часто</option></select></div>
+        <div class="voice-test-row"><button id="voice-test-button" class="secondary-button" type="button">Проверить голос</button><span id="voice-test-status" class="voice-test-status" aria-live="polite"></span></div>
         <div class="field-row mode-row"><span class="field-label">Режим тренировки</span><div class="mode-grid"><label class="mode-option"><input type="radio" name="mode" value="shadow" checked><span>Шэдоу<br>боксинг</span></label><label class="mode-option"><input type="radio" name="mode" value="bag"><span>Работа<br>на мешке</span></label><label class="mode-option"><input type="radio" name="mode" value="free"><span>Свободная<br>тренировка</span></label></div></div>
         <button class="primary-button" type="submit">Начать тренировку <span>→</span></button>
       </form><p class="footnote">Убедись, что вокруг достаточно места для движения.</p>
+      <section class="presets-section" aria-labelledby="presets-title">
+        <div class="presets-heading"><p class="eyebrow accent">QUICK START</p><h3 id="presets-title">Готовые тренировки</h3></div>
+        <div id="workout-presets" class="presets-grid"></div>
+      </section>
       <a id="telegram-open-button" class="telegram-button hidden" href="#" target="_blank" rel="noopener">Открыть в Telegram <span>↗</span></a>
     </section>
     <section id="workout-screen" class="screen hidden" aria-live="polite">
@@ -33,6 +39,8 @@
   </main>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="telegram.js"></script>
+  <script src="workouts.js"></script>
+  <script src="commands.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
