@@ -47,4 +47,13 @@ window.BOXROUND_WORKOUTS = [
     restDuration: 15,
     mode: 'free',
   },
+  {
+    id: 'endurance',
+    name: 'Выносливость',
+    description: 'Длинная работа для выносливости и устойчивого темпа.',
+    rounds: 6,
+    roundDuration: 180,
+    restDuration: 60,
+    mode: 'bag',
+  },
 ];
